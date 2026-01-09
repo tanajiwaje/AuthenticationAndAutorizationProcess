@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+</head>
+
+<body class="bg-light">
+
+<!-- 🔹 Top Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+    <div class="container-fluid">
+        <span class="navbar-brand fw-bold">AuthLab Dashboard</span>
+        <button id="logoutBtn" class="btn btn-outline-light btn-sm">
+            Logout
+        </button>
+    </div>
+</nav>
+
+<!-- 🔹 Main Content -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-3">User Profile</h4>
+                    <p class="text-muted mb-3">
+                        This data is fetched from a protected API using your access token.
+                    </p>
+
+                    <pre id="profileData"
+                         class="bg-dark text-light p-3 rounded small">
+Loading...
+                    </pre>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+$(document).ready(function () {
+
+    const token = localStorage.getItem("accessToken");
+   // const API_BASE="http://localhost:5141/api";
+    const API_BASE="https://localhost:7265/api";
+
+    if (!token) {
+        window.location.href = "login.html";
+        return;
+    }
+
+   
+
+    secureAjax({
+    url: API_BASE + "/user/profile",
+    type: "GET",
+    success: function (res) {
+        $("#profileData").text(JSON.stringify(res, null, 2));
+    },
+    error: function (err) {
+        $("#profileData").text("Error loading profile");
+    }
+});
+
+    $("#logoutBtn").click(function () {
+         $.ajax({
+        url: API_BASE + "/auth/logout",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify({
+            refreshToken: localStorage.getItem("refreshToken")
+        }),
+        complete: function () {
+            localStorage.clear();
+            window.location.href =
+          "https://127.0.0.1:7265/Frontend/login.html";
+        }
+    });
+        
+    });
+// function logout() {
+   
+// }
+    function secureAjax(options) {
+    options.headers = options.headers || {};
+    options.headers["Authorization"] = "Bearer " + getAccessToken();
+
+    return $.ajax(options).fail(function (xhr) {
+
+        debugger
+        if (xhr.status === 401) {
+            // 🔁 Try refresh token
+            return refreshAccessToken()
+                .done(function (res) {
+                    setTokens(res.accessToken, res.refreshToken);
+
+                    // 🔄 Retry original request
+                    options.headers["Authorization"] =
+                        "Bearer " + res.accessToken;
+
+                    return $.ajax(options);
+                })
+                .fail(function () {
+                    // ❌ Refresh failed → force logout
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                });
+        }
+    });
+}
+
+
+});
+</script>
+
+</body>
+</html>

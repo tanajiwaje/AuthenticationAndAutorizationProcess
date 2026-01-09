@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "YilYm808xBJC7Hm08ep54SXbidHuIGUuQElIimoNOkA=",
+  "Source": "AuthLab.API",
+  "BasePath": "_content/AuthLab.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
