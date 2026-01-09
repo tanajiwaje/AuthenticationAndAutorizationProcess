@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AuthLab.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+69323916acb473503422bbdfe653ba6a10dc912e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5099c45862c5a47e6da3b45baf36d44ddf3db479")]
 [assembly: System.Reflection.AssemblyProductAttribute("AuthLab.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AuthLab.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
